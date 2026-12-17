@@ -1,4 +1,6 @@
-// Entry point: writes the JSON cleanup program (cleanup.js) to /output/entry.txt.
+// make.fun entry point for the JSON Cleanup Sprint. The judge reads one text,
+// /output/entry.txt (1-1000 chars): the source of cleanup.js, shipped verbatim
+// so the file that is tested (node test/run.mjs) is exactly the file judged.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
