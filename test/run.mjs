@@ -3,10 +3,10 @@
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { cases } from './cases.mjs';
 
-const root = join(dirname(new URL(import.meta.url).pathname), '..');
+const root = join(import.meta.dirname, '..');
 const program = join(root, 'cleanup.js');
 let failures = 0;
 
@@ -28,7 +28,7 @@ for (const [name, input, expected] of cases) {
   check(name, ok, ok ? '' : `\n  got:  ${JSON.stringify(stdout)}\n  want: ${JSON.stringify(expected)}\n  ${stderr}`);
 }
 
-// Naive reference: first occurrence by linear scan, BigInt comparison.
+// Independent reference: Set-based first-occurrence filter, exact BigInt comparison.
 function reference(records) {
   const seen = new Set();
   const kept = records.filter((r) => !seen.has(r.id) && seen.add(r.id));

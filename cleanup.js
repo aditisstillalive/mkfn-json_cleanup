@@ -6,11 +6,6 @@ async function readStdin() {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-// Compare rather than subtract: the gap between two safe integers can exceed 2^53.
-function byNumericId(a, b) {
-  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-}
-
 async function main() {
   const records = JSON.parse(await readStdin());
 
@@ -20,8 +15,11 @@ async function main() {
     if (!firstById.has(record.id)) firstById.set(record.id, record);
   }
 
-  const survivors = [...firstById.values()].sort(byNumericId);
+  const survivors = [...firstById.values()].sort((a, b) => a.id - b.id);
   process.stdout.write(JSON.stringify(survivors));
 }
 
-main();
+main().catch((err) => {
+  process.stderr.write(err?.stack ?? String(err));
+  process.exitCode = 1;
+});
